@@ -99,26 +99,6 @@ FORM.addEventListener('submit', async function (event) {
     }
 });
 
-function formatY( y )
-{
-    if( y === null || y === undefined ) 
-    {
-        return "";
-    }
-
-    let strY = String( y ).trim();
-
-    strY = strY.replace(',', '.');
-
-    const numY = parseFloat( strY );
-    if( isNaN(numY) ) 
-    {
-        return "";
-    }
-
-    return encodeURIComponent( strY );
-}
-
 function updateTable( result ) 
 {
     const table = document.getElementById( 'results' );
