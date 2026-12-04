@@ -1,0 +1,98 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[left=20mm,right=20mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{itmo-report}
+
+% Пакет для диагональной линии в ячейке
+\usepackage{diagbox}
+% Пакет для фиксированной ширины колонок с выравниванием по центру
+\usepackage{array}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+% Пакет для поворота фото
+\usepackage{rotating}
+% альбомная ориентация страницы для широкой таблицы
+\usepackage{pdflscape}  
+\geometry{margin=12mm}
+
+\typeOfReport{Практическая работа}
+\lab{6}
+\variant{8}
+\subject{Теория Вероятности}
+\studentGroup{P3232}
+\teacherName{Селина Е. Г.}}
+\reportYear{2026}
+
+\begin{document}
+	\maketitle
+
+
+\section*{Задание}
+\addcontentsline{toc}{section}{Задание}
+\noindent\textbf{1.8.}
+
+\vspace{0.3cm}
+
+\noindent
+% Немного увеличиваем высоту строк для красоты
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|*{8}{C{0.65cm}}|c|}
+	\hline
+	\diagbox[width=1.8cm, height=0.85cm]{$X$}{$Y$} & 15 & 30 & 45 & 60 & 75 & 90 & 105 & 120 & $m_x$ \\
+	\hline
+	750  & 2   & 4   & 2 & -- & -- & -- & -- & -- & 8   \\
+	1250 & --  & --  & 6 & 7  & 3  & -- & -- & -- & 16  \\
+	1750 & --  & --  & -- & 6  & 13 & 9  & -- & -- & 28  \\
+	2250 & --  & --  & -- & 6  & 8  & 9  & -- & -- & 23  \\
+	2750 & --  & --  & -- & -- & 7  & 8  & 1  & -- & 16  \\
+	3250 & --  & --  & -- & -- & -- & 1  & 5  & 3  & 9   \\
+	\hline
+	$m_y$ & 2   & 4   & 8 & 19 & 31 & 27 & 6  & 3  & 100 \\
+	\hline
+\end{tabular}
+
+\section*{Выполнение}
+\addcontentsline{toc}{section}{Выполнение}
+$$ \sum_{i = 1}^{6} \sum_{j = 1}^{8} m_{ij}x_i = \sum_{i = 1}^{6} m_{x_i}x_i = 200\ 000 $$
+\newline
+$$ \sum_{i = 1}^{6} \sum_{j = 1}^{8} m_{ij}y_j = \sum_{i = 1}^{6} m_{y_i}y_j = 7395 $$
+
+$$ \sum_{i = 1}^{6} \Bigl(x_i\sum_{j = 1}^{8} m_{ij}y_j \Bigr) = \sum_{j = 1}^{8} \Bigl(y_j\sum_{i = 1}^{6} m_{ij}x_i \Bigr) $$
+
+Вычисляем выборочные средние $ \bar{x}, \bar{y} $:
+$$ \bar{x} = \frac{\sum\sum m_{ij}x_i}{n} = \frac{\sum\sum m_{x_i}x_i}{n} = \frac{200000}{100} = 2000 $$
+
+$$ \bar{y} = \frac{\sum\sum m_{y_i}y_i}{n} = \frac{7395}{100} = 73,95 $$
+
+\[
+s_x^2 = \frac{1}{n - 1} \left( \sum m_{x_i} x_i^2 - \frac{1}{n} \left( \sum m_{x_i} x_i \right)^2 \right) = \frac{1}{99} \left( 447 750 000 - \frac{1}{100} \left( 200000 \right)^2 \right) = \frac{47750000}{99} \approx 482323,23
+\]
+
+\[
+s_y^2 = \frac{1}{n - 1} \left( \sum m_{y_i} y_i^2 - \frac{1}{n} \left( \sum m_{y_i} y_i \right)^2 \right) = \frac{1}{99} \left( 591075 - \frac{1}{100} \left( 7395 \right)^2 \right) = \frac{44214,75}{99} \approx 446,61
+\]
+
+$$s_{xy} = \frac{1}{n-1}\left(\sum\sum m_{ij} x_i y_j - \frac{1}{n}\left(\sum m_{x_i} x_i\right)\left(\sum m_{y_j} y_j\right)\right) =
+$$
+$$ \frac{1}{99}\left(15\,941\,250 - \frac{200\,000 \cdot 7395}{100}\right) = \frac{1\,151\,250}{99} \approx 11\,628{,}79$$
+
+$$s_x = \sqrt{482\,323{,}23} \approx 694{,}49; \hspace{1cm} s_y = \sqrt{446{,}61} \approx 21{,}13 $$
+
+$$r_{xy} = \frac{s_{xy}}{s_x \cdot s_y} = \frac{11\,628{,}79}{694{,}49 \cdot 21{,}13} \approx 0{,}792$$
+
+$$  y = \bar{y} + r_{xy} \frac{s_y}{s_x} (x - \bar{x}) = 73,95 + 0,792 \cdot \frac{21,13}{694,49} (x - 2000) = 79,95 + 0,0241x - 48,20 \Leftrightarrow  $$
+
+$$ \Leftrightarrow y = 0,0241x + 25,75  $$
+
+\newpage
+
+\input{table.tex}
+
+\newpage
+\begin{figure}[p]
+	\centering
+	\includegraphics[angle=90, width=\textwidth, height=0.9\textheight, keepaspectratio]{graphic.png}
+	\caption{График линии регрессии}
+	\label{fig:rotated_img}
+\end{figure}
+	
+\end{document}

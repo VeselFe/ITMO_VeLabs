@@ -1,0 +1,28 @@
+\begin{table}[p]
+	\centering
+	\vspace{0.4cm}
+	\rotatebox{90}{%
+		\renewcommand{\arraystretch}{2.7}
+		\setlength{\tabcolsep}{4pt}
+		\footnotesize
+		\begin{tabular}{|c|c|*{13}{c|}}
+				\hline
+				& \textbf{$j$} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} \\ \hline
+				\textbf{$i$} & \diagbox[width=1.5cm,height=1.1cm]{$X$}{$Y$} & \textbf{15} & \textbf{30} & \textbf{45} & \textbf{60} & \textbf{75} & \textbf{90} & \textbf{105} & \textbf{120} & $m_{x_i}$ & $m_{x_i} x_i$ & $\displaystyle\sum_{j=1}^{8} m_{ij} y_j$ & $x_i^2 m_{x_i}$ & $\displaystyle x_i \sum_{j=1}^{8} m_{ij} y_j$ \\ \hline
+				
+				1 & \textbf{750}  & 2 & 4 & 2 & -- & -- & -- & -- & -- & 8  & 6\,000  & 240   & 4\,500\,000   & 180\,000 \\ \hline
+				2 & \textbf{1250} & -- & -- & 6 & 7 & 3 & -- & -- & -- & 16 & 20\,000 & 915   & 25\,000\,000  & 1\,143\,750 \\ \hline
+				3 & \textbf{1750} & -- & -- & -- & 6 & 13 & 9 & -- & -- & 28 & 49\,000 & 2\,145 & 85\,750\,000  & 3\,753\,750 \\ \hline
+				4 & \textbf{2250} & -- & -- & -- & 6 & 8 & 9 & -- & -- & 23 & 51\,750 & 1\,770 & 116\,437\,500 & 3\,982\,500 \\ \hline
+				5 & \textbf{2750} & -- & -- & -- & -- & 7 & 8 & 1 & -- & 16 & 44\,000 & 1\,350 & 121\,000\,000 & 3\,712\,500 \\ \hline
+				6 & \textbf{3250} & -- & -- & -- & -- & -- & 1 & 5 & 3 & 9  & 29\,250 & 975   & 95\,062\,500  & 3\,168\,750 \\ \hline
+				
+				7 & $m_{y_j}$ & 2 & 4 & 8 & 19 & 31 & 27 & 6 & 3 & \textbf{100} & \textbf{200\,000} & \textbf{7\,395} & \textbf{447\,750\,000} & \textbf{15\,941\,250} \\ \hline
+				8 & $m_{y_j} y_j$ & 30 & 120 & 360 & 1\,140 & 2\,325 & 2\,430 & 630 & 360 & \textbf{7\,395} & -- & -- & -- & -- \\ \hline
+				9 & $\displaystyle\sum_{i=1}^{6} m_{ij} x_i$ & 1\,500 & 3\,000 & 9\,000 & 31\,500 & 58\,000 & 50\,500 & 12\,500 & 9\,750 & \textbf{200\,000} & -- & -- & -- & -- \\ \hline
+				10 & $y_j^2 m_{y_j}$ & 450 & 3\,600 & 16\,200 & 68\,400 & 174\,375 & 218\,700 & 66\,150 & 43\,200 & \textbf{591\,075} & -- & -- & -- & -- \\ \hline
+				11 & $\displaystyle y_j \sum_{i=1}^{6} m_{ij} x_i$ & 22\,500 & 90\,000 & 405\,000 & 1\,890\,000 & 4\,350\,000 & 4\,545\,000 & 1\,312\,500 & 1\,170\,000 & \textbf{15\,941\,250} & -- & -- & -- & -- \\ \hline
+		\end{tabular}
+	}
+	\caption{Итоговая таблица}
+\end{table}

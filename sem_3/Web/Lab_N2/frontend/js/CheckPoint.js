@@ -1,29 +1,32 @@
 const FORM = document.getElementById('parameters');
 const BUTTONS_FOR_X = document.querySelectorAll('.buttonX');
+const R_SELECTER = document.getElementById('radius');
 
 let xValue = null;
+let rValue = null;
 
 BUTTONS_FOR_X.forEach( button => {
     button.addEventListener('click', function() {
         BUTTONS_FOR_X.forEach( button => button.classList.remove('active'));
         this.classList.add('active');
-        xValue = parseFloat(this.value);
+        xValue = this.value;
     });
+});
+
+R_SELECTER.addEventListener('change', function() {
+    rValue = this.value;
 });
 
 FORM.addEventListener('submit', async function (event) {
     event.preventDefault();
 
     const yInput = document.getElementById('coord_Y').value.trim();
-    if( yInput.includes('/') || yInput.includes('\\') || yInput.split('.').length > 2 )
+    if( yInput.includes('/') || yInput.includes('\\') || yInput.includes('&') || yInput.split('.').length > 2 )
     {
-        alert( 'Пожалуйста, введите корректное число для Y (-3..5) ' );
+        alert( 'Пожалуйста, введите корректное число для Y ' );
         return;
     }
-    const yValue = yInput !== '' ? parseFloat( yInput ) : NaN;
-    const rInputSelected = document.querySelector( 'input[name="radius"]:checked' );
-    const rValue = rInputSelected ? parseFloat( rInputSelected.value ) : NaN;
-
+    const yValue = yInput != '' ? yInput : NaN;
 
     if( xValue == null ) 
     {
@@ -90,12 +93,12 @@ FORM.addEventListener('submit', async function (event) {
         if( error && error.message )
         {
             const mes = error.message.trim();
+            if( mes.includes("Parameters x, y, r") ) alert( "Некорректные параметры. Ожидаемый ввод: x((-4)..4) y(-3..5) r(1..3)" );
             if( mes == "Validate error: x" ) alert("Выберите значение x");
             else if( mes == "Validate error: y" ) alert("Введите корректное значение y (-3..5)");
             else if( mes == "Validate error: r" ) alert("Выберите значение r");
             else alert( 'Не удалось отправить данные на сервер' );
         }
-        else alert( 'Не удалось отправить данные на сервер' );
     }
 });
 

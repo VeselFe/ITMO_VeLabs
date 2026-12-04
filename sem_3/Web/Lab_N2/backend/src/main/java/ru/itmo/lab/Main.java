@@ -1,8 +1,12 @@
 package ru.itmo.lab;
 
 import com.fastcgi.FCGIInterface;
+import ru.itmo.lab.fcgi.FCGIModule;
+import ru.itmo.lab.fcgi.MyMethodGet;
+import ru.itmo.lab.fcgi.MyMethodPOST;
+import ru.itmo.lab.point.Point;
+
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -17,7 +21,6 @@ public class Main
         FCGIInterface fcgi = new FCGIInterface();
         while( fcgi.FCGIaccept() >= 0 )
         {
-            long startTime = System.nanoTime();
             try
             {
                 String method = FCGIInterface.request.params != null ? FCGIInterface.request.params.getProperty("REQUEST_METHOD") : null;
@@ -27,58 +30,17 @@ public class Main
                     continue;
                 }
 
-                Map<String, String> parameters = null;
-                String requestBody;
                 switch( method )
                 {
                     case "POST":
                     {
-                        requestBody = FCGIModule.getJsonFromPOST();
-                        parameters = FCGIModule.getXYRfromPOSTJSON( requestBody );
-
-                        logger.info("[DEBUG]  " + method.toString() + (!parameters.isEmpty() ? parameters.toString() : "NO PARAMETERS") );
-                        if( !parameters.containsKey("x") || !parameters.containsKey("y") || !parameters.containsKey("r") )
-                        {
-                            logger.info("[DEBUG]  " + "error of request");
-                            FCGIModule.sendError("Missing required parameters: x, y, r", 400);
-                            continue;
-                        }
-
-                        double x = Double.parseDouble(parameters.get("x"));
-                        double y = Double.parseDouble(parameters.get("y"));
-                        double r = Double.parseDouble(parameters.get("r"));
-                        Point point = new Point(x, y, r);
-                        if( !point.getErrorMessage().equals("0") )
-                        {
-                            FCGIModule.sendError(point.getErrorMessage(), 400);
-                            continue;
-                        }
-
-                        CheckPoint checker =new CheckPoint( point );
-                        point.setSuccess( checker.checkPoint() );
-                        point.setCreationTime( checker.getCreationTime() );
-                        long executionTime = System.nanoTime() - startTime;
-                        history.add( point );
-                        FCGIModule.sendResponse( point.toJson(), "application/json", executionTime );
+                        MyMethodPOST.post( method, history );
                         break;
                     }
                     case "GET":
                     {
-                        requestBody = FCGIModule.getRequestGET();
-                        parameters = FCGIModule.getXYRfromGETStr( requestBody );
-                        if( parameters == null || parameters.isEmpty() )
-                        {
-                            FCGIModule.sendError("Expected parameter of request", 400);
-                            continue;
-                        }
-                        if( parameters.get("request").equals("CREATE_TABLE") )
-                        {
-                            logger.info("[DEBUG]  " + "request for creating table");
-                            FCGIModule.sendResponse( Formatter.createHTMLTable(history), "text/html", 0 );
-                            continue;
-                        }
-                        FCGIModule.sendError("Expected parameter of request", 400);
-                        continue;
+                        MyMethodGet.get( history );
+                        break;
                     }
                     default:
                     {
